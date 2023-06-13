@@ -18,11 +18,11 @@ Rooms are always active but access to them is restricted by egresses to them.
 
 ## Mutation Events
 
-The following events will be able to trigger script executions:
+The following events will be able to trigger script executions. "TQW Key" is the key in TQW files where the event script is given. "Flags" is flags that are auto-set by the engine immediately on call of the event (and can therefore be queried to find information on it).
 
-| TQW Key |  Flags auto-set | Executed when |
-| ------- | --------------- | ------------- |
-| `room.events.enter` | | Player enters into a room. |
+| TQW Key |  Flags | Executed when |
+| ------- | ------ | ------------- |
+| `room.events.enter` | `$TQ_DOER` = `@PLAYER` | Player enters into a room. |
 | `room.events.exit` | | Player exiting a room. |
 | `egress.events.enter` | | Player walking through a particular egress |
 | `room.events.enter_npc` | | NPC entering a room |
