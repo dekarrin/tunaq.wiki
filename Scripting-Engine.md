@@ -20,19 +20,19 @@ Rooms are always active but access to them is restricted by egresses to them.
 
 The following events will be able to trigger script executions:
 
-| TQW Key | Description |
-| ------- | ----------- |
-| `room.events.enter` | Player entering into a room. |
-| | Player exiting a room. |
-| | Player walking through a particular egress |
-| | NPC entering a room |
-| | NPC exiting a room |
-| | NPC walking through a particular egress |
-| | Player encountering a line of dialog while talking to NPC |
-| | Player looking at an NPC |
-| | Player looking at a detail |
-| | Player looking at an egress |
-| | Player looking at an item (on ground or in backpack can be queried with TS function) |
-| | Player talking to an NPC (at all, as opposed to on particular dialog line) |
-| | Player using an Item (WITH, etc keys tbd) |
-| | Player using a detail (WITH, etc, keys tbd) |
+| TQW Key |  Flags auto-set | Executed when |
+| ------- | --------------- | ------------- |
+| `room.events.enter` | | Player enters into a room. |
+| `room.events.exit` | | Player exiting a room. |
+| `egress.events.enter` | | Player walking through a particular egress |
+| `room.events.enter_npc` | | NPC entering a room |
+| `room.events.exit_npc` | | NPC exiting a room |
+| | | NPC walking through a particular egress |
+| | | Player encountering a line of dialog while talking to NPC |
+| | | Player looking at an NPC |
+| | | Player looking at a detail |
+| | | Player looking at an egress |
+| | | Player looking at an item (on ground or in backpack can be queried with TS function) |
+| | | Player talking to an NPC (at all, as opposed to on particular dialog line) |
+| | | Player using an Item (WITH, etc keys tbd) |
+| | | Player using a detail (WITH, etc, keys tbd) |
