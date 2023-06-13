@@ -16,21 +16,23 @@ The key that determines if an object is 'active' is `if`. It is present on the f
 
 Rooms are always active but access to them is restricted by egresses to them.
 
-## Mutation Scripts
+## Mutation Events
 
 The following events will be able to trigger script executions:
 
-* Player entering into a room
-* Player exiting a room
-* Player walking through a particular egress
-* NPC entering a room
-* NPC exiting a room
-* NPC walking through a particular egress
-* Player encountering a line of dialog while talking to NPC
-* Player looking at an NPC
-* Player looking at a detail
-* Player looking at an egress
-* Player looking at an item (on ground or in backpack can be queried with TS function)
-* Player talking to an NPC (at all, as opposed to on particular dialog line)
-* Player using an Item (with, etc keys tbd)
-* Player using a detail (WITH, etc, keys tbd)
+| TQW Key | Description |
+| ------- | ----------- |
+| `room.events.enter` | Player entering into a room. |
+| | Player exiting a room. |
+| | Player walking through a particular egress |
+| | NPC entering a room |
+| | NPC exiting a room |
+| | NPC walking through a particular egress |
+| | Player encountering a line of dialog while talking to NPC |
+| | Player looking at an NPC |
+| | Player looking at a detail |
+| | Player looking at an egress |
+| | Player looking at an item (on ground or in backpack can be queried with TS function) |
+| | Player talking to an NPC (at all, as opposed to on particular dialog line) |
+| | Player using an Item (WITH, etc keys tbd) |
+| | Player using a detail (WITH, etc, keys tbd) |
