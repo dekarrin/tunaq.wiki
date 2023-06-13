@@ -22,17 +22,17 @@ The following events will be able to trigger script executions. "TQW Key" is the
 
 | TQW Key |  Flags | Executed when |
 | ------- | ------ | ------------- |
-| `room.events.enter` | `$TQ_DOER` = `@PLAYER` | Player enters into a room. |
-| `room.events.exit` | | Player exiting a room. |
-| `egress.events.enter` | | Player walking through a particular egress |
-| `room.events.enter_npc` | | NPC entering a room |
-| `room.events.exit_npc` | | NPC exiting a room |
+| `room.events.enter` | `$TQ_DOER` | Player enters a room |
+| `room.events.exit` | `$TQ_DOER` | Player exits a room |
+| `egress.events.enter` | `$TQ_DOER` | Player uses a particular egress |
+| `room.events.enter_npc` | `$TQ_DOER` | NPC enters a room |
+| `room.events.exit_npc` | `$TQ_DOER` | NPC exits a room |
 | | | NPC walking through a particular egress |
 | | | Player encountering a line of dialog while talking to NPC |
 | | | Player looking at an NPC |
 | | | Player looking at a detail |
 | | | Player looking at an egress |
-| | | Player looking at an item (on ground or in backpack can be queried with TS function) |
-| | | Player talking to an NPC (at all, as opposed to on particular dialog line) |
+| | | Player looking at an item |
+| | | Player talking to an NPC |
 | | | Player using an Item (WITH, etc keys tbd) |
 | | | Player using a detail (WITH, etc, keys tbd) |
