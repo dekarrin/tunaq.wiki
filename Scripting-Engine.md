@@ -5,3 +5,32 @@ The scripting engine consists of a few components:
 * The TunaScript engine, with a series of built-in functions.
 * A series of keys on world game objects that attach pieces of script to them, called to determine if they are active. The definition of active changes based on the type of the object, but in general is whether the player can see and interact with it.
 * A series of keys on world game objects that attach pieces of script to them, called when certain events occur. This includes looking at something, encountering something, etc.
+
+## Active Script
+
+The key that determines if an object is 'active' is `if`. It is present on the following entities:
+* `Item`
+* `NPC`
+* `Detail`
+* `Egress`
+
+Rooms are always active but access to them is restricted by egresses to them.
+
+## Mutation Scripts
+
+The following events will be able to trigger script executions:
+
+* Player entering into a room
+* Player exiting a room
+* Player walking through a particular egress
+* NPC entering a room
+* NPC exiting a room
+* NPC walking through a particular egress
+* Player encountering a line of dialog while talking to NPC
+* Player looking at an NPC
+* Player looking at a detail
+* Player looking at an egress
+* Player looking at an item (on ground or in backpack can be queried with TS function)
+* Player talking to an NPC (at all, as opposed to on particular dialog line)
+* Player using an Item (with, etc keys tbd)
+* Player using a detail (WITH, etc, keys tbd)
