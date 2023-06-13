@@ -22,12 +22,9 @@ The following events will be able to trigger script executions. "TQW Key" is the
 
 | TQW Key |  Flags | Executed when |
 | ------- | ------ | ------------- |
-| `room.on_enter` | `$TQ_DOER` = `@PLAYER` | Player enters a room |
-| `room.on_exit` | `$TQ_DOER` = `@PLAYER` | Player exits a room |
-| `egress.on_enter` | `$TQ_DOER` = `@PLAYER` | Player uses a particular egress |
-| `room.on_npc_enter` | `$TQ_DOER` = (NPC label) | NPC enters a room |
-| `room.on_npc_exit` | `$TQ_DOER` = (NPC label) | NPC exits a room |
-| `egress.on_enter_npc` | `$TQ_DOER` = (NPC label) | NPC uses through a particular egress |
+| `room.on_enter.{who,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player enters a room |
+| `room.on_exit.{who,script}` | `$TQ_DOER` = `@PLAYER` | Player exits a room |
+| `egress.on_enter.{who,script}` | `$TQ_DOER` = `@PLAYER` | Player uses a particular egress |
 | `npc.line.on_say` | `$TQ_DOER` = `@PLAYER` | Player encounters a line of dialog while talking to NPC |
 | `npc.on_look` | `$TQ_DOER` = `@PLAYER` | Player looks at an NPC |
 | `detail.on_look` | `$TQ_DOER` = `@PLAYER` | Player looks at a detail |
@@ -37,4 +34,6 @@ The following events will be able to trigger script executions. "TQW Key" is the
 | `detail.use.{with,script}` | `$TQ_DOER` = `@PLAYER` | Player uses a detail |
 | `item.use.{with,script}` | `$TQ_DOER` = `@PLAYER` | Player uses an Item |
 
-The use `with` is a somewhat more complicated event setup. In this case, attempting to use an object that has a `with` (we'll call it "Object A") by itself will result in a standard interpreter error message to the user. Attempting to use it with some other object (Object B) that it has listed in a `with` list (as the only item) will cause that script to be executed. This flows both ways by default; if Object A defines a script when used with Object B, but Object B defines no use scripts, then trying to use Object B WITH Object A will *also* execute Object A's script. Note however that if Object A defines a use with Object B, but Object B defines a use with Object A, then it DOES matter which one is used WITH the other; using Object A with B will invoke object A's script, using Object B with A will invoke object B's script. Order doesn't matter in those lists.
+For `on_enter` and `on_exit` scripts, they take an object with keys `who` and `script`. `who` is either a tag or a label of an entity, and if left blank defaults to `@PLAYER`. `@NPC` will tag any NPC in the game, or else a custom tag can be given (once tags are implemented in [GHI #70](https://github.com/dekarrin/tunaq/issues/70)). `script` is the tunascript to execute.
+
+The `use`.`with` is a somewhat more complicated event setup. In this case, attempting to use an object that has a `with` (we'll call it "Object A") by itself will result in a standard interpreter error message to the user. Attempting to use it with some other object (Object B) that it has listed in a `with` list (as the only item) will cause that script to be executed. This flows both ways by default; if Object A defines a script when used with Object B, but Object B defines no use scripts, then trying to use Object B WITH Object A will *also* execute Object A's script. Note however that if Object A defines a use with Object B, but Object B defines a use with Object A, then it DOES matter which one is used WITH the other; using Object A with B will invoke object A's script, using Object B with A will invoke object B's script. Order doesn't matter in those lists.
