@@ -22,8 +22,8 @@ The following events will be able to trigger script executions. "TQW Key" is the
 
 | GHI | TQW Key |  Flags | Executed when |
 | --- | ------- | ------ | ------------- |
-| | `room.on_enter.{who,if,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player or NPC enters a room |
-| | `room.on_exit.{who,if,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player or NPC exits a room |
+| [#75](https://github.com/dekarrin/tunaq/issues/75) | `room.on_enter.{who,if,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player or NPC enters a room |
+| [#76](https://github.com/dekarrin/tunaq/issues/76) | `room.on_exit.{who,if,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player or NPC exits a room |
 | | `egress.on_enter.{who,if,script,abort}` | `$TQ_DOER` = `@PLAYER` | Player or NPC enters a particular egress (before travel msg) |
 | | `egress.on_exit.{who,if,script,abort}` | `$TQ_DOER` = `@PLAYER` | Player or NPC enters a particular egress (after travel msg) |
 | [#27](https://github.com/dekarrin/tunaq/issues/27) | `npc.line.on_say.{if,script}` | `$TQ_DOER` = `@PLAYER` | A line of dialog is encountered |
