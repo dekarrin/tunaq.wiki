@@ -27,11 +27,11 @@ The following events will be able to trigger script executions. "TQW Key" is the
 | `egress.events.enter` | `$TQ_DOER` | Player uses a particular egress |
 | `room.events.enter_npc` | `$TQ_DOER` | NPC enters a room |
 | `room.events.exit_npc` | `$TQ_DOER` | NPC exits a room |
-| `egress.events.enter_npc` | | NPC walking through a particular egress |
-| `npc.line.events.script` | `$TQ_DOER`, `$TQ_TARGET` | Player encountering a line of dialog while talking to NPC |
-| | | Player looking at an NPC |
-| | | Player looking at a detail |
-| | | Player looking at an egress |
+| `egress.events.enter_npc` | `$TQ_DOER` | NPC uses through a particular egress |
+| `npc.line.events.script` | `$TQ_DOER` | Player encounters a line of dialog while talking to NPC |
+| `npc.events.look` | `$TQ_DOER` | Player looks at an NPC |
+| `detail.events.look` | `$TQ_DOER` | Player looks at a detail |
+| `egress.events.look` | `$TQ_DOER` | Player looks at an egress |
 | | | Player looking at an item |
 | | | Player talking to an NPC |
 | | | Player using an Item (WITH, etc keys tbd) |
