@@ -24,8 +24,8 @@ The following events will be able to trigger script executions. "TQW Key" is the
 | --- | ------- | ------ | ------------- |
 | [#75](https://github.com/dekarrin/tunaq/issues/75) | `room.on_enter.{who,if,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player or NPC enters a room |
 | [#76](https://github.com/dekarrin/tunaq/issues/76) | `room.on_exit.{who,if,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player or NPC exits a room |
-| | `egress.on_enter.{who,if,script,abort}` | `$TQ_DOER` = `@PLAYER` | Player or NPC enters a particular egress (before travel msg) |
-| | `egress.on_exit.{who,if,script,abort}` | `$TQ_DOER` = `@PLAYER` | Player or NPC enters a particular egress (after travel msg) |
+| [#77](https://github.com/dekarrin/tunaq/issues/77) | `egress.on_enter.{who,if,script,abort}` | `$TQ_DOER` = `@PLAYER` | Player or NPC enters a particular egress (before travel msg) |
+| [#78](https://github.com/dekarrin/tunaq/issues/78) | `egress.on_exit.{who,if,script,abort}` | `$TQ_DOER` = `@PLAYER` | Player or NPC enters a particular egress (after travel msg) |
 | [#27](https://github.com/dekarrin/tunaq/issues/27) | `npc.line.on_say.{if,script}` | `$TQ_DOER` = `@PLAYER` | A line of dialog is encountered |
 | | `npc.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at an NPC |
 | [#29](https://github.com/dekarrin/tunaq/issues/29) | `detail.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at a detail |
