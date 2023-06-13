@@ -20,20 +20,20 @@ Rooms are always active but access to them is restricted by egresses to them.
 
 The following events will be able to trigger script executions. "TQW Key" is the key in TQW files where the event script is given. "Flags" is flags that are auto-set by the engine immediately on call of the event (and can therefore be queried to find information on it).
 
-| TQW Key |  Flags | Executed when |
-| ------- | ------ | ------------- |
-| `room.on_enter.{who,if,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player or NPC enters a room |
-| `room.on_exit.{who,if,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player or NPC exits a room |
-| `egress.on_enter.{who,if,script,abort}` | `$TQ_DOER` = `@PLAYER` | Player or NPC enters a particular egress (before travel msg) |
-| `egress.on_exit.{who,if,script,abort}` | `$TQ_DOER` = `@PLAYER` | Player or NPC enters a particular egress (after travel msg) |
-| `npc.line.on_say.{if,script}` | `$TQ_DOER` = `@PLAYER` | A line of dialog is encountered |
-| `npc.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at an NPC |
-| `detail.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at a detail |
-| `detail.on_use.{with,if,script}` | `$TQ_DOER` = `@PLAYER` | Player uses a detail |
-| `egress.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at an egress |
-| `item.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at an item |
-| `npc.on_talk.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player talks to an NPC |
-| `item.on_use.{with,if,script}` | `$TQ_DOER` = `@PLAYER` | Player uses an Item |
+| GHI | TQW Key |  Flags | Executed when |
+| --- | ------- | ------ | ------------- |
+| | `room.on_enter.{who,if,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player or NPC enters a room |
+| | `room.on_exit.{who,if,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player or NPC exits a room |
+| | `egress.on_enter.{who,if,script,abort}` | `$TQ_DOER` = `@PLAYER` | Player or NPC enters a particular egress (before travel msg) |
+| | `egress.on_exit.{who,if,script,abort}` | `$TQ_DOER` = `@PLAYER` | Player or NPC enters a particular egress (after travel msg) |
+| | `npc.line.on_say.{if,script}` | `$TQ_DOER` = `@PLAYER` | A line of dialog is encountered |
+| | `npc.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at an NPC |
+| | `detail.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at a detail |
+| [#62](https://github.com/dekarrin/tunaq/issues/62) | `detail.on_use.{with,if,script}` | `$TQ_DOER` = `@PLAYER` | Player uses a detail |
+| | `egress.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at an egress |
+| | `item.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at an item |
+| | `npc.on_talk.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player talks to an NPC |
+| [#62](https://github.com/dekarrin/tunaq/issues/61) | `item.on_use.{with,if,script}` | `$TQ_DOER` = `@PLAYER` | Player uses an Item |
 
 All event keys are specified as objects, not as single keys. This allows flexibility and the addition of new arguments, as well as a consistent framework for game creators to use. It further allows the use of conditional `if` keys.
 
