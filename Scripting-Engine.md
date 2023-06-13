@@ -32,7 +32,7 @@ The following events will be able to trigger script executions. "TQW Key" is the
 | [#62](https://github.com/dekarrin/tunaq/issues/62) | `detail.on_use.{with,if,script}` | `$TQ_DOER` = `@PLAYER` | Player uses a detail |
 | | `egress.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at an egress |
 | | `item.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at an item |
-| | `npc.on_talk.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player talks to an NPC |
+| [#79](https://github.com/dekarrin/tunaq/issues/79) | `npc.on_talk.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player talks to an NPC |
 | [#61](https://github.com/dekarrin/tunaq/issues/61) | `item.on_use.{with,if,script}` | `$TQ_DOER` = `@PLAYER` | Player uses an Item |
 
 All event keys are specified as objects, not as single keys. This allows flexibility and the addition of new arguments, as well as a consistent framework for game creators to use. It further allows the use of conditional `if` keys.
