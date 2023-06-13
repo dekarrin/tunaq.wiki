@@ -1,6 +1,6 @@
 The scripting engine consists of a few components:
 
-* The TunaScript language, used for mutating and checking world state.
+* The TunaScript language, used for mutating and checking world state. This is a relatively simple language meant for power-user to expert-user audience and those who enjoy hacking at their games's code. It supports several C-ish syntax structures, including typical operators and function calls. It does *not* have control-flow structures for simplicity sake; control flow and condition checking is done via special keys in the world format and via templating flow control. All identifiers must start with `$`, including functions and variables (called 'flags' in TunaQuest parlance). Strings can be given with or without quotes; without will require escaping text that would signify the start of a new symbol. It has built-in functions, but no new functions may be defined by the end-user.
 * The templating language, used for templating descriptions and player-displayed text. This can contain TunaScript clauses, but these clauses may only call "query" functions (pure functions with no side-effects).
 * The TunaScript engine, with a series of built-in functions.
 * A series of keys on world game objects that attach pieces of script to them, called to determine if they are active. The definition of active changes based on the type of the object, but in general is whether the player can see and interact with it.
@@ -22,19 +22,24 @@ The following events will be able to trigger script executions. "TQW Key" is the
 
 | TQW Key |  Flags | Executed when |
 | ------- | ------ | ------------- |
-| `room.on_enter.{who,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player enters a room |
-| `room.on_exit.{who,script}` | `$TQ_DOER` = `@PLAYER` | Player exits a room |
-| `egress.on_enter.{who,script}` | `$TQ_DOER` = `@PLAYER` | Player uses a particular egress |
-| `npc.line.on_say.script` | `$TQ_DOER` = `@PLAYER` | A line of dialog is encountered |
-| `npc.on_look.script` | `$TQ_DOER` = `@PLAYER` | Player looks at an NPC |
-| `detail.on_look.script` | `$TQ_DOER` = `@PLAYER` | Player looks at a detail |
-| `egress.on_look.script` | `$TQ_DOER` = `@PLAYER` | Player looks at an egress |
-| `item.on_look.script` | `$TQ_DOER` = `@PLAYER` | Player looks at an item |
-| `npc.on_talk.script` | `$TQ_DOER` = `@PLAYER` | Player talks to an NPC |
-| `detail.on_use.{with,script}` | `$TQ_DOER` = `@PLAYER` | Player uses a detail |
-| `item.on_use.{with,script}` | `$TQ_DOER` = `@PLAYER` | Player uses an Item |
+| `room.on_enter.{who,if,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player or NPC enters a room |
+| `room.on_exit.{who,if,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player or NPC exits a room |
+| `egress.on_enter.{who,if,script,abort}` | `$TQ_DOER` = `@PLAYER` | Player or NPC enters a particular egress (before travel msg) |
+| `egress.on_exit.{who,if,script,abort}` | `$TQ_DOER` = `@PLAYER` | Player or NPC enters a particular egress (after travel msg) |
+| `npc.line.on_say.{if,script}` | `$TQ_DOER` = `@PLAYER` | A line of dialog is encountered |
+| `npc.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at an NPC |
+| `detail.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at a detail |
+| `detail.on_use.{with,if,script}` | `$TQ_DOER` = `@PLAYER` | Player uses a detail |
+| `egress.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at an egress |
+| `item.on_look.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player looks at an item |
+| `npc.on_talk.{if,script}` | `$TQ_DOER` = `@PLAYER` | Player talks to an NPC |
+| `item.on_use.{with,if,script}` | `$TQ_DOER` = `@PLAYER` | Player uses an Item |
 
-All event keys are specified as objects, not as single keys. This allows flexibility and the addition of new arguments, as well as a consistent framework for game creators to use.
+All event keys are specified as objects, not as single keys. This allows flexibility and the addition of new arguments, as well as a consistent framework for game creators to use. It further allows the use of conditional `if` keys.
+
+The `if` key allows conditionals to be given in tunascript. The event will only occur when both the thing happens, *and* the if ts evaluates as true.
+
+For `egress.on_enter` and `egress.on_exit`, if `abort` is set to true the egress traversal will not occur. The player/npc will not be moved to the new location. If an egress is aborted within `on_enter`, the travel message is not displayed. If an egress is aborted within `on_exit`, the travel message *is* displayed.
 
 For `on_enter` and `on_exit` scripts, they take an object with keys `who` and `script`. `who` is either a tag or a label of an entity, and if left blank defaults to `@PLAYER`. `@NPC` will tag any NPC in the game, or else a custom tag can be given (once tags are implemented in [GHI #70](https://github.com/dekarrin/tunaq/issues/70)). `script` is the tunascript to execute.
 
