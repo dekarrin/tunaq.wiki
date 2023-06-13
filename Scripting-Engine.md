@@ -22,17 +22,21 @@ The following events will be able to trigger script executions. "TQW Key" is the
 
 | TQW Key |  Flags | Executed when |
 | ------- | ------ | ------------- |
-| `room.events.enter` | `$TQ_DOER` | Player enters a room |
-| `room.events.exit` | `$TQ_DOER` | Player exits a room |
-| `egress.events.enter` | `$TQ_DOER` | Player uses a particular egress |
-| `room.events.enter_npc` | `$TQ_DOER` | NPC enters a room |
-| `room.events.exit_npc` | `$TQ_DOER` | NPC exits a room |
-| `egress.events.enter_npc` | `$TQ_DOER` | NPC uses through a particular egress |
-| `npc.line.events.script` | `$TQ_DOER` | Player encounters a line of dialog while talking to NPC |
-| `npc.events.look` | `$TQ_DOER` | Player looks at an NPC |
-| `detail.events.look` | `$TQ_DOER` | Player looks at a detail |
-| `egress.events.look` | `$TQ_DOER` | Player looks at an egress |
-| | | Player looking at an item |
-| | | Player talking to an NPC |
-| | | Player using an Item (WITH, etc keys tbd) |
-| | | Player using a detail (WITH, etc, keys tbd) |
+| `room.events.enter` | `$TQ_DOER` = `@PLAYER` | Player enters a room |
+| `room.events.exit` | `$TQ_DOER` = `@PLAYER` | Player exits a room |
+| `egress.events.enter` | `$TQ_DOER` = `@PLAYER` | Player uses a particular egress |
+| `room.events.enter_npc` | `$TQ_DOER` = (NPC label) | NPC enters a room |
+| `room.events.exit_npc` | `$TQ_DOER` = (NPC label) | NPC exits a room |
+| `egress.events.enter_npc` | `$TQ_DOER` = (NPC label) | NPC uses through a particular egress |
+| `npc.line.events.script` | `$TQ_DOER` = `@PLAYER` | Player encounters a line of dialog while talking to NPC |
+| `npc.events.look` | `$TQ_DOER` = `@PLAYER` | Player looks at an NPC |
+| `detail.events.look` | `$TQ_DOER` = `@PLAYER` | Player looks at a detail |
+| `egress.events.look` | `$TQ_DOER` = `@PLAYER` | Player looks at an egress |
+| `item.events.look` | `$TQ_DOER` = `@PLAYER` | Player looks at an item |
+| `npc.events.talk` | `$TQ_DOER` = `@PLAYER` | Player talks to an NPC |
+| `item.events.use` | `$TQ_DOER` = `@PLAYER` | Player uses an Item |
+| `detail.events.use` | `$TQ_DOER` = `@PLAYER` | Player uses a detail |
+| `item.events.use_with` | `$TQ_DOER` = `@PLAYER` | Player uses an Item |
+| `detail.events.use` | `$TQ_DOER` = `@PLAYER` | Player uses a detail |
+
+NOTE: replace the `use_with`s with more sophisticated combination w `use`.
