@@ -25,14 +25,16 @@ The following events will be able to trigger script executions. "TQW Key" is the
 | `room.on_enter.{who,script}` | `$TQ_DOER` = `@PLAYER` or (NPC label) | Player enters a room |
 | `room.on_exit.{who,script}` | `$TQ_DOER` = `@PLAYER` | Player exits a room |
 | `egress.on_enter.{who,script}` | `$TQ_DOER` = `@PLAYER` | Player uses a particular egress |
-| `npc.line.on_say` | `$TQ_DOER` = `@PLAYER` | Player encounters a line of dialog while talking to NPC |
-| `npc.on_look` | `$TQ_DOER` = `@PLAYER` | Player looks at an NPC |
-| `detail.on_look` | `$TQ_DOER` = `@PLAYER` | Player looks at a detail |
-| `egress.on_look` | `$TQ_DOER` = `@PLAYER` | Player looks at an egress |
-| `item.on_look` | `$TQ_DOER` = `@PLAYER` | Player looks at an item |
-| `npc.on_talk` | `$TQ_DOER` = `@PLAYER` | Player talks to an NPC |
-| `detail.use.{with,script}` | `$TQ_DOER` = `@PLAYER` | Player uses a detail |
-| `item.use.{with,script}` | `$TQ_DOER` = `@PLAYER` | Player uses an Item |
+| `npc.line.on_say.script` | `$TQ_DOER` = `@PLAYER` | A line of dialog is encountered |
+| `npc.on_look.script` | `$TQ_DOER` = `@PLAYER` | Player looks at an NPC |
+| `detail.on_look.script` | `$TQ_DOER` = `@PLAYER` | Player looks at a detail |
+| `egress.on_look.script` | `$TQ_DOER` = `@PLAYER` | Player looks at an egress |
+| `item.on_look.script` | `$TQ_DOER` = `@PLAYER` | Player looks at an item |
+| `npc.on_talk.script` | `$TQ_DOER` = `@PLAYER` | Player talks to an NPC |
+| `detail.on_use.{with,script}` | `$TQ_DOER` = `@PLAYER` | Player uses a detail |
+| `item.on_use.{with,script}` | `$TQ_DOER` = `@PLAYER` | Player uses an Item |
+
+All event keys are specified as objects, not as single keys. This allows flexibility and the addition of new arguments, as well as a consistent framework for game creators to use.
 
 For `on_enter` and `on_exit` scripts, they take an object with keys `who` and `script`. `who` is either a tag or a label of an entity, and if left blank defaults to `@PLAYER`. `@NPC` will tag any NPC in the game, or else a custom tag can be given (once tags are implemented in [GHI #70](https://github.com/dekarrin/tunaq/issues/70)). `script` is the tunascript to execute.
 
